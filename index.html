@@ -1,3 +1,70 @@
-<script>const room = new WebsimSocket(); room.collection('myRecords').create({message: 'Hello'}); room.collection('myRecords').subscribe(records => records.map(r => console.log(r)));</script>
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .code-container {
+      position: relative;
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px;
+      font-family: monospace;
+    }
+    .copy-button {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 8px 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .copy-button:hover {
+      background: #0056b3;
+    }
+    .copy-button.success {
+      background: #28a745;
+    }
+    @media (max-width: 600px) {
+      .code-container {
+        margin: 10px;
+        padding: 12px;
+        font-size: 14px;
+      }
+      .copy-button {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="code-container">
+    <pre><code>const room = new WebsimSocket(); room.collection('myRecords').create({message: 'Hello'}); room.collection('myRecords').subscribe(records => records.map(r => console.log(r)));</code></pre>
+    <button class="copy-button" onclick="copyCode()">Copy</button>
+  </div>
 
+  <script>
+    const room = new WebsimSocket(); 
+    room.collection('myRecords').create({message: 'Hello'}); 
+    room.collection('myRecords').subscribe(records => records.map(r => console.log(r)));
+
+    function copyCode() {
+      const code = "const room = new WebsimSocket(); room.collection('myRecords').create({message: 'Hello'}); room.collection('myRecords').subscribe(records => records.map(r => console.log(r)));";
+      navigator.clipboard.writeText(code).then(() => {
+        const button = document.querySelector('.copy-button');
+        button.textContent = 'Copied!';
+        button.classList.add('success');
+        setTimeout(() => {
+          button.textContent = 'Copy';
+          button.classList.remove('success');
+        }, 2000);
+      });
+    }
+  </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
